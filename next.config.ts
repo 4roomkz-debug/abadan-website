@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
       { source: "/ibirai/:path*", destination: IBIRAI_URL, permanent: true },
       { source: "/:locale(ru|kk|en)/ibirai", destination: IBIRAI_URL, permanent: true },
       { source: "/:locale(ru|kk|en)/ibirai/:path*", destination: IBIRAI_URL, permanent: true },
+      // Игра «Бәйге столов» на тренингах: QR на печатных листах ведёт сюда,
+      // а сама игра живёт на отдельном сервере. Временная (307): адрес игры
+      // может смениться, а напечатанный QR — нет.
+      { source: "/baige", destination: "https://baige.abadan.kz/", permanent: false },
+      { source: "/:locale(ru|kk|en)/baige", destination: "https://baige.abadan.kz/", permanent: false },
       // Страницы-хаба /treningi нет, а страницу /treningi/neftegaz/kompetentsii
       // удалили. Google нашёл оба адреса по старым ссылкам и видел 404 (Search
       // Console, 19.11.2026). Ведём сразу на живые страницы, без цепочки через /ru.
